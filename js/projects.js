@@ -99,18 +99,9 @@ function renderFeaturedProjects() {
     return;
   }
 
-  featured.forEach((project, index) => {
+  featured.forEach((project) => {
     const card = renderProject(project);
     card.classList.add('portfolio-featured-card');
-
-    const badge = card.querySelector('.badge');
-    if (badge) badge.textContent = 'SELECTED WORK';
-
-    const number = document.createElement('span');
-    number.className = 'portfolio-card-index';
-    number.textContent = String(index + 1).padStart(2, '0');
-    card.prepend(number);
-
     container.appendChild(card);
   });
 }
