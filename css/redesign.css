@@ -348,3 +348,34 @@ input[type='text'], input[type='email'], input[type='password'], input[type='sea
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Standalone account access uses the same materials and controls */
+.auth-page-body { background: #090d13; color: var(--text); }
+.auth-bg-grid, .auth-glow { display: none !important; }
+.auth-layout { width: min(100% - 32px, 480px); }
+.auth-back-link { color: #a7b5c3; }
+.auth-back-link:hover, .auth-guest-link:hover { color: #d9efa6; }
+.auth-card { border: 1px solid var(--line); border-radius: 15px; background: #111a25; box-shadow: 0 22px 65px rgba(0,0,0,.32); backdrop-filter: none; }
+.auth-brand { color: #edf2f7; }
+.auth-brand strong { color: #d7edaa; }
+.auth-brand-logo { border: 1px solid rgba(197,243,107,.4); border-radius: 9px; background: rgba(197,243,107,.09); color: #d7edaa; box-shadow: none; }
+.auth-kicker { color: #91a0af; letter-spacing: .07em; }
+.auth-status-dot { background: #c5f36b; box-shadow: none; }
+.auth-card h1 { color: #f1f4f7; letter-spacing: -.035em; }
+.auth-subtitle { color: #a1afbf; }
+.auth-field label { color: #d6dee7; }
+.auth-field input { border-color: rgba(169,186,204,.2); border-radius: 8px; background: #0b121a; color: #edf2f7; }
+.auth-field input:focus { border-color: rgba(197,243,107,.65); box-shadow: 0 0 0 3px rgba(197,243,107,.1); }
+.auth-eye-btn { color: #9eacba; }
+.auth-eye-btn:hover, .auth-eye-btn.is-visible { border-color: rgba(197,243,107,.25); background: rgba(197,243,107,.08); color: #d7edaa; }
+.auth-submit, .auth-switch { min-height: 46px; border-radius: 8px; }
+.auth-submit { border: 1px solid #c5f36b; background: #c5f36b; color: #17200d; box-shadow: none; }
+.auth-submit:hover { filter: brightness(1.06); }
+.auth-switch { border: 1px solid rgba(197,243,107,.24); background: rgba(197,243,107,.08); color: #d7edaa; }
+.auth-guest-link { border-color: var(--line); border-radius: 8px; background: #0e1721; color: #c1ccd7; }
+.auth-footnote, .auth-copyright { color: #8291a1; }
+.auth-divider { color: #8492a0; }
+.auth-divider::before, .auth-divider::after { background: var(--line); }
+.auth-error { border-color: rgba(241,139,145,.3); background: rgba(164,56,67,.15); color: #ffb4b6; }
+.auth-message { border-color: rgba(197,243,107,.25); background: rgba(197,243,107,.08); color: #d8efa6; }
