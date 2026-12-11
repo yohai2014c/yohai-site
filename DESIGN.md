@@ -1,37 +1,47 @@
 # Design system
 
-## Surface
-The home page is an experience-led personal portfolio. The work itself is the primary content; games and other site areas remain secondary destinations.
+## Product surface
+Yohai Is a Dev is a creator-owned portfolio with supporting games, community, account tools, and an owner command center. The same visual language applies across the main app and standalone account access.
 
 ## Visual direction
-A dark, technical workspace with a restrained acid-lime signal accent. The home page uses precise mono labels, oversized compact display typography, thin technical rules, and authored geometric linework rather than generic glass cards or stock imagery.
+A precise, tactile digital workshop: quiet dark mineral surfaces, warm pale text, restrained acid-lime as the signal color, and cool slate for supporting information. The design emphasizes the work and the task instead of glowing effects, decorative glass, or generic dashboard chrome.
 
 ## Palette
-- Canvas: `#070a12` and `#0b111b`
-- Primary text: `#f1f5fb`
-- Supporting text: `#a9b6c9`
+- Main canvas: `#090d13`
+- Raised surfaces: `#111a25` and `#162230`
+- Primary text: `#edf2f7`
+- Supporting text: `#a1afbf`
+- Muted text: `#758496`
 - Signal accent: `#c5f36b`
-- Secondary signals: muted blue and warm orange, used sparingly
-- Borders: low-contrast cool grey-blue
+- Supporting semantic colors: muted blue, lavender, soft red, and warm amber
+- Borders: low-contrast cool slate
 
 ## Typography
-- Display: Space Grotesk
-- Interface: Inter
-- Technical labels: JetBrains Mono
+- Display and page titles: Space Grotesk
+- Interface and reading text: Inter
+- Code, timestamps, and measured metadata only: JetBrains Mono
 
-## Home composition
-1. Portfolio introduction with one primary action to Projects and a secondary action to Games.
-2. Compact metadata strip for focus, toolkit, and live project count.
-3. Selected work, populated from the existing Supabase projects collection.
-4. Secondary exploration links for Games and About.
+## Layout grammar
+- Desktop: stable left navigation, restrained top utility bar, and a wide content canvas.
+- Mobile: persistent bottom navigation, compact top utility bar, single-column content, and touch-sized controls.
+- Page openings use clear titles and short supporting descriptions.
+- Work and game collections use content-led cards with varied hierarchy, not nested card scaffolds.
+- Forms and owner tools prioritize labels, scanability, and clear action states.
 
-## Interaction and accessibility
-- Existing data-nav navigation is reused.
-- Featured projects are rendered from the existing project records; no sample projects or fabricated metrics are introduced.
-- Project text is inserted with DOM text APIs, not HTML interpolation.
-- Native buttons and links remain keyboard-operable; visible focus styling is inherited from the global system.
-- The layout collapses to a single column on narrow screens.
-- Respect the existing reduced-motion preference.
+## Component behavior
+- Navigation uses inline SVG icons and keeps existing `data-nav` behavior.
+- Project cards render real Supabase records and preserve owner-only edit/delete actions.
+- Game cards open the existing game stage; the stage remains a separate, focused work area.
+- Admin tabs retain their existing IDs and access controls.
+- Contact messages remain submitted to the existing Supabase table and visible only to staff in the admin inbox.
+- Account access shares the same color, surface, typography, input, and button language.
+
+## Accessibility and responsive behavior
+- Visible keyboard focus, semantic labels, and native controls.
+- High-contrast primary and supporting text.
+- Reduced-motion preference is respected.
+- Navigation and grids adapt to tablet and mobile widths without horizontal overflow.
+- Dynamic content remains inserted through existing DOM-safe render functions.
 
 ## Scope and preservation
-This pass changes the Home surface only. Existing authentication, admin, projects CRUD, games, community, settings, contact form, and admin message inbox behavior are left intact.
+This pass changes presentation across the full website, including the home, projects, games, community, profile, admin, settings, contact, about, and account access surfaces. It does not intentionally change authentication, authorization, Supabase queries, project CRUD, game logic, community behavior, contact submission, or admin message handling.
