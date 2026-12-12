@@ -10,6 +10,7 @@ import { initializeSettings } from './settings.js';
 import { initializeProjects, loadProjects } from './projects.js';
 import { initializeCommunity, loadCommunityPosts } from './community.js';
 import { initializeGames } from './games.js';
+import { initializeNFC } from './nfc.js';
 import { initializeAdmin } from './admin.js';
 import { initializeContactForm } from './contact.js';
 import { showToast } from './notifications.js';
@@ -110,6 +111,7 @@ async function initializeApp() {
     initializeProjects();
     initializeCommunity();
     initializeGames();
+    initializeNFC();
     initializeAdmin();
     initializeContactForm();
     initializeAuthInterface();

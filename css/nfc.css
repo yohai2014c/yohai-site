@@ -1,0 +1,39 @@
+/* NFC Studio, in the Mixtape world */
+.nfc-notice{padding:18px 20px;margin-bottom:18px;border-color:var(--yellow)}
+.nfc-notice p{margin:7px 0 0;color:var(--muted);line-height:1.65}
+.nfc-notice .mono-xs{font-size:12px}
+.nfc-mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.nfc-mode-btn{min-height:44px;padding:10px 17px;border:2px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);color:var(--muted);font:700 14px var(--font-sans);cursor:pointer}
+.nfc-mode-btn:hover{border-color:var(--line-strong);color:var(--text)}
+.nfc-mode-btn.active{border-color:var(--yellow);background:var(--yellow);color:var(--ink)}
+.nfc-panel{padding:clamp(18px,3vw,28px);margin-bottom:15px}
+.nfc-panel[hidden],.nfc-transfer-result[hidden],.nfc-read-result[hidden],.nfc-computer-result[hidden]{display:none}
+.nfc-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.nfc-panel-heading h2{margin:5px 0 0;font:700 24px var(--font-display)}
+.nfc-eyebrow{color:var(--yellow);font-size:11px;letter-spacing:.08em}
+.nfc-step-number{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--yellow);border-radius:50%;color:var(--yellow);font:700 14px var(--font-display)}
+.nfc-data-input{width:100%;min-height:112px;resize:vertical}
+.nfc-actions-row,.nfc-link-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.nfc-transfer-result{display:grid;justify-items:start;gap:12px;margin-top:20px;padding:17px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--lacquer-2)}
+.nfc-transfer-result h3{margin:0;font:700 17px var(--font-display)}
+.nfc-transfer-result p,.nfc-panel>p{color:var(--muted);line-height:1.65}
+.nfc-qr{display:grid;place-items:center;min-width:180px;min-height:180px;padding:12px;border-radius:var(--radius-sm);background:#fff;color:var(--ink)}
+.nfc-qr img,.nfc-qr canvas{max-width:100%;height:auto!important}
+.nfc-link-row{width:100%}
+.nfc-link-row input{flex:1;min-width:0}
+.nfc-status{min-height:24px;margin:14px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+.nfc-status[data-state="error"]{color:var(--danger)}
+.nfc-status[data-state="success"]{color:var(--green)}
+.nfc-read-result,.nfc-computer-result{margin-top:18px}
+.nfc-camera{display:block;width:min(100%,560px);margin-top:15px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--lacquer)}
+.nfc-camera[hidden]{display:none}
+.nfc-mode-btn:focus-visible,.nfc-panel button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+@media(max-width:760px){
+  .nfc-actions-row>*{flex:1 1 100%}
+  .nfc-link-row{display:grid;grid-template-columns:1fr}
+  .nfc-panel-heading h2{font-size:20px}
+  .nfc-qr{justify-self:center}
+  .nfc-panel{padding:17px}
+  .nfc-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nfc-mode-btn{padding:9px 6px;font-size:12px}
+}
