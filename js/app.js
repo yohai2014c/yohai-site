@@ -8,7 +8,7 @@ import { initializeNavigation, navigateTo } from './navigation.js';
 import { initializeSettings } from './settings.js';
 import { initializeProjects, loadProjects } from './projects.js';
 import { initializeCommunity, loadCommunityPosts } from './community.js';
-import { initializeGames } from './games.js';
+import { initializeGames } from './games.js';\nimport { initializeNFC } from './nfc.js';
 import { initializeAdmin } from './admin.js';
 import { initializeContactForm } from './contact.js';
 import { showToast } from './notifications.js';
@@ -107,7 +107,7 @@ async function initializeApp() {
     initializeSettings();
     initializeProjects();
     initializeCommunity();
-    initializeGames();
+    initializeGames();\n    initializeNFC();
     initializeAdmin();
     initializeContactForm();
     initializeAuthInterface();
