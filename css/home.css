@@ -450,3 +450,68 @@
 }
 
 .side-btn { white-space: nowrap; }
+
+
+/* ---- a real preview inside the window ---- */
+
+.deck-window.has-preview .deck-window-body {
+  align-content: end;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  background: var(--lacquer);
+}
+
+.deck-window-shot,
+.deck-window-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.deck-window-shot { object-fit: cover; object-position: top; }
+
+.deck-window-live { overflow: hidden; background: #fff; pointer-events: none; }
+
+.deck-window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  max-width: none;
+  height: 800px;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+  transform: scale(0.3);
+}
+
+/* title strip over the preview */
+.deck-window.has-preview .deck-window-body::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 46%;
+  background: linear-gradient(to top, rgba(9, 13, 19, 0.92), transparent);
+  pointer-events: none;
+}
+
+.deck-window.has-preview .deck-window-kind {
+  top: 12px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(9, 13, 19, 0.82);
+  z-index: 2;
+}
+
+.deck-window.has-preview .deck-window-letter { display: none; }
+
+.deck-window.has-preview .deck-window-title {
+  position: relative;
+  z-index: 2;
+  padding: 0 clamp(14px, 2.4vw, 22px) clamp(12px, 2vw, 18px);
+  font-size: clamp(20px, 2.8vw, 28px);
+}
