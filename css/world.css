@@ -790,7 +790,16 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
   .gm-score.is-pop { animation: none; }
 }
 
-/* signed-in members have two more nav items; drop the wordmark before anything overlaps */
-@media (max-width: 1100px) {
-  .deck-bar:has(#sidebar-profile-btn:not([hidden])) .brand-name { display: none; }
+/* The bar never lets items squeeze into each other: items keep their size,
+   and navigation.js adds deck-compact (labels only on the active tab) and then
+   deck-tight (no wordmark) when the items do not fit. */
+.brand-link, .nav-item { flex: none; }
+.nav-item { white-space: nowrap; }
+
+@media (min-width: 761px) {
+  .deck-bar.deck-compact .nav-label { display: none; }
+  .deck-bar.deck-compact .nav-item { padding: 8px 12px; }
+  .deck-bar.deck-compact .nav-item.active .nav-label { display: inline; }
+  .deck-bar.deck-compact .deck-search-label { display: none; }
+  .deck-bar.deck-tight .brand-name { display: none; }
 }

@@ -157,8 +157,48 @@ function initializeNavPill() {
   place(true);
 }
 
+/**
+ * Keep the top bar from overlapping itself. Signed-in members and admins have
+ * extra items (Me, Admin), so the bar tries full labels first, then labels on
+ * the active tab only, then drops the wordmark too.
+ */
+function initializeDeckFit() {
+  const bar = document.querySelector('.deck-bar');
+  const nav = bar?.querySelector('.sidebar-nav');
+  if (!bar || !nav) return;
+
+  const overflows = () => nav.scrollWidth > nav.clientWidth + 1;
+
+  const fit = () => {
+    bar.classList.remove('deck-compact', 'deck-tight');
+    if (window.innerWidth <= 760) return;
+    if (!overflows()) return;
+    bar.classList.add('deck-compact');
+    if (!overflows()) return;
+    bar.classList.add('deck-tight');
+  };
+
+  let queued = false;
+  const queueFit = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; fit(); });
+  };
+
+  new ResizeObserver(queueFit).observe(bar);
+  // Me, Admin and the account button appear after sign-in.
+  new MutationObserver(queueFit).observe(bar, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['hidden']
+  });
+  document.fonts?.ready.then(queueFit);
+  queueFit();
+}
+
 export function initializeNavigation() {
   initializeNavPill();
+  initializeDeckFit();
   document.querySelectorAll('[data-nav]').forEach((button) => {
     button.addEventListener('click', () => {
       navigateTo(button.dataset.nav);
