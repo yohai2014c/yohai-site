@@ -18,7 +18,17 @@ const GAMES = [
   ['stack', 'Stack', 'Drop each block on the last one. Miss and the tower shrinks.'],
   ['memory', 'Memory Match', 'Flip the pairs against the clock and chain combos.'],
   ['reaction', 'Reaction Test', 'Wait for green, then hit it. Five rounds, one average.'],
-  ['tictactoe', 'Tic Tac Toe', 'Beat the AI on easy, or try to survive hard.']
+  ['tictactoe', 'Tic Tac Toe', 'Beat the AI on easy, or try to survive hard.'],
+  ['2048', '2048', 'Slide and merge the tiles. Can you reach 2048?'],
+  ['blocks', 'Blocks', 'Rotate falling pieces and clear lines before they stack up.'],
+  ['flap', 'Flap', 'Tap to flap through the gaps without touching a pipe.'],
+  ['mines', 'Mines', 'Clear the board without stepping on a mine. Fastest time wins.'],
+  ['pong', 'Pong', 'The classic paddle duel, three lives against a speeding AI.'],
+  ['simon', 'Simon', 'Watch the colours, then repeat the pattern.'],
+  ['connect4', 'Connect Four', 'Four in a row against a computer that thinks ahead.'],
+  ['runner', 'Runner', 'Jump cacti, duck birds, run as far as you can.'],
+  ['asteroids', 'Asteroids', 'Spin, thrust and shoot rocks into smaller rocks.'],
+  ['invaders', 'Invaders', 'Hold the line against waves of pixel aliens.']
 ];
 
 const state = {
@@ -151,17 +161,7 @@ function renderCard() {
     go.hidden = false;
   }
 
-  const shot = $('card-shot');
-  const img = $('card-img');
-  if (card.image) {
-    img.src = card.image;
-    img.alt = `Screenshot of ${card.title}`;
-    shot.hidden = false;
-  } else {
-    img.removeAttribute('src');
-    img.alt = '';
-    shot.hidden = true;
-  }
+  $('card-shot').hidden = true;
 
   $('deck-counter').textContent = `Tape ${state.index + 1} of ${state.cards.length}`;
   $('deck-back').disabled = state.trail.length < 2 && state.index === 0;
@@ -242,7 +242,7 @@ function homeIsActive() {
 function insert(swap) {
   const tape = $('tape');
 
-  if (reduceMotion.matches) {
+  if (reduceMotion.matches || document.body.classList.contains('reduce-motion')) {
     swap();
     return;
   }

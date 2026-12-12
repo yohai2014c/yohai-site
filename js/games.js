@@ -1,9 +1,15 @@
 /**
  * Yohai Is a Dev
- * Arcade: six mini games made from scratch.
- * Snake, Breakout, Stack, Memory Match, Reaction Test, Tic Tac Toe.
+ * Arcade: sixteen mini games made from scratch.
+ * Snake, Breakout, Stack, Memory Match, Reaction Test, Tic Tac Toe, then
+ * 2048, Blocks, Flap, Mines, Pong, Simon, Connect Four, Runner, Asteroids, Invaders
+ * (those ten live in games-a.js, games-b.js and games-c.js).
  * Shared pieces: a stage with score and best, sound, particles, a loop.
  */
+
+import { gamesA } from './games-a.js';
+import { gamesB } from './games-b.js';
+import { gamesC } from './games-c.js';
 
 const C = {
   wall: '#090d13', deep: '#0e141d', lacquer: '#111a25', lacquer2: '#162230',
@@ -28,7 +34,9 @@ function node(tag, cls, text) {
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  || document.body.classList.contains('reduce-motion')
+  || document.body.classList.contains('no-game-effects');
 
 function store(key, value) {
   try {
@@ -142,6 +150,56 @@ function onSwipe(el, handler) {
   el.addEventListener('pointerdown', down);
   el.addEventListener('pointerup', up);
   return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointerup', up); };
+}
+
+
+/* ---------- held keys and on-screen buttons (shared by the newer games) ---------- */
+
+function trackKeys() {
+  const down = new Set();
+  const norm = (key) => (key.length === 1 ? key.toLowerCase() : key);
+  const kd = (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const action = event.key === ' ' || event.key === 'Enter';
+    if (tag === 'BUTTON' && action && document.activeElement.closest('.gm-overlay, .gm-pad')) return;
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(event.key)) event.preventDefault();
+    down.add(norm(event.key));
+  };
+  const ku = (event) => down.delete(norm(event.key));
+  const clear = () => down.clear();
+  document.addEventListener('keydown', kd);
+  document.addEventListener('keyup', ku);
+  window.addEventListener('blur', clear);
+  return {
+    has: (...list) => list.some((key) => down.has(norm(key))),
+    add: (key) => down.add(norm(key)),
+    del: (key) => down.delete(norm(key)),
+    stop() {
+      document.removeEventListener('keydown', kd);
+      document.removeEventListener('keyup', ku);
+      window.removeEventListener('blur', clear);
+    }
+  };
+}
+
+function pad(root, specs) {
+  const bar = node('div', 'gm-pad');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'On-screen controls');
+  specs.forEach((spec) => {
+    const btn = node('button', 'gm-pad-btn', spec.label);
+    btn.type = 'button';
+    const press = (event) => { event.preventDefault(); btn.classList.add('is-down'); if (spec.down) spec.down(); };
+    const release = () => { if (!btn.classList.contains('is-down')) return; btn.classList.remove('is-down'); if (spec.up) spec.up(); };
+    btn.addEventListener('pointerdown', press);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((type) => btn.addEventListener(type, release));
+    btn.addEventListener('contextmenu', (event) => event.preventDefault());
+    bar.appendChild(btn);
+  });
+  root.appendChild(bar);
+  return () => bar.remove();
 }
 
 /* ---------- the stage every game sits in ---------- */
@@ -1045,7 +1103,7 @@ const ART = {
   tictactoe: `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M62 10V90M98 10V90M32 38H128M32 66H128" stroke="#edf2f7" stroke-width="5" stroke-linecap="round"/><path d="M38 14l18 18M56 14L38 32" stroke="#c5f36b" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="52" r="9" fill="none" stroke="#b1a4d8" stroke-width="6"/><path d="M106 72l16 16M122 72l-16 16" stroke="#c5f36b" stroke-width="6" stroke-linecap="round"/></svg>`
 };
 
-const GAMES = [
+const BASE_GAMES = [
   { id: 'snake', title: 'Snake', text: 'Eat, grow, speed up. Catch stars to slow time.', color: C.orange, start: startSnake },
   { id: 'breakout', title: 'Breakout', text: 'Smash every brick and catch the power-ups.', color: C.pink, start: startBreakout },
   { id: 'stack', title: 'Stack', text: 'Drop blocks dead centre to build a tower.', color: C.green, start: startStack },
@@ -1054,9 +1112,22 @@ const GAMES = [
   { id: 'tictactoe', title: 'Tic Tac Toe', text: 'Beat the AI, if you can. Or play a friend.', color: C.paper, start: startTicTacToe }
 ];
 
+const kit = {
+  C, node, rand, clamp, beep, burst, stepParticles, drawParticles, runLoop,
+  onKeys, onSwipe, buildStage, drawBoardBg, roundRect, trackKeys, pad, store
+};
+
+const GAMES = [
+  ...BASE_GAMES,
+  ...gamesA(kit),
+  ...gamesB(kit),
+  ...gamesC(kit)
+];
+
 function bestLabel(g) {
   const v = store(`yd-best-${g.id}`);
   if (v === null) return 'No score yet';
+  if (g.unit) return `Best ${v}${g.unit}`;
   return g.id === 'reaction' ? `Best ${v} ms` : g.id === 'tictactoe' ? `Best ${v} pts` : `Best ${v}`;
 }
 
@@ -1070,7 +1141,7 @@ function renderHub() {
     card.dataset.game = g.id;
     const art = node('span', 'game-card-art');
     art.style.background = g.color;
-    art.innerHTML = ART[g.id];
+    art.innerHTML = ART[g.id] || g.art || '';
     const body = node('span', 'game-card-body');
     body.append(node('strong', 'game-card-title', g.title), node('span', 'game-card-text', g.text), node('span', 'game-card-best', bestLabel(g)));
     card.append(art, body);
@@ -1128,9 +1199,14 @@ export function initializeGames() {
     soundBtn.setAttribute('aria-pressed', sfx.on ? 'true' : 'false');
   };
   syncSound();
+  window.addEventListener('settings:changed', (event) => {
+    const want = event.detail?.gameSound;
+    if (typeof want === 'boolean' && want !== sfx.on) { sfx.on = want; syncSound(); }
+  });
   soundBtn?.addEventListener('click', () => {
     sfx.on = !sfx.on;
     store('yd-sound', sfx.on ? 'on' : 'off');
+    window.dispatchEvent(new CustomEvent('games:sound', { detail: { on: sfx.on } }));
     syncSound();
     if (sfx.on) beep(660, 0.1, 'triangle', 0.05, 200);
   });
