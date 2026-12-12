@@ -24,7 +24,7 @@
   display: flex;
   flex-direction: column;
   gap: 30px;
-  font-family: 'Atkinson Hyperlegible', 'Inter', sans-serif;
+  font-family: 'Inter', 'Inter', sans-serif;
 }
 
 .rack-head {
@@ -61,13 +61,13 @@
   border-radius: 999px;
   background: transparent;
   color: #fff;
-  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
   cursor: pointer;
 }
 
 .side-btn strong {
-  font-family: 'Permanent Marker', cursive;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 18px;
   font-weight: 400;
 }
@@ -98,7 +98,7 @@
 
 .tape {
   width: min(100%, 520px);
-  filter: drop-shadow(0 22px 22px rgba(5, 8, 70, 0.55));
+  filter: drop-shadow(0 22px 22px rgba(0, 0, 0, 0.5));
   transform: rotate(-3deg);
 }
 
@@ -150,7 +150,7 @@
   width: 100%;
   margin: 0;
   color: #fff;
-  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
   font-size: clamp(40px, 6vw, 88px);
   font-weight: 800;
   line-height: 0.98;
@@ -181,7 +181,7 @@
   margin: 0;
   padding: 8px;
   border-radius: 10px;
-  background: #f4f1ea;
+  background: #edf2f7;
   transform: rotate(1.5deg);
 }
 
@@ -210,7 +210,7 @@
   border-radius: 999px;
   background: var(--tape-yellow);
   color: var(--ink);
-  font-family: 'Bricolage Grotesque', 'Inter', sans-serif;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
   font-size: 19px;
   font-weight: 800;
   text-decoration: none;
@@ -226,7 +226,7 @@
 }
 
 .play-btn:hover {
-  background: #ffe34d;
+  background: #d6f78f;
   color: var(--ink);
   transform: translateY(-2px);
 }
@@ -276,7 +276,7 @@
 .spine-label {
   max-height: 100%;
   overflow: hidden;
-  font-family: 'Permanent Marker', 'Heebo', cursive;
+  font-family: 'JetBrains Mono', 'Heebo', monospace;
   font-size: 21px;
   line-height: 1;
   white-space: nowrap;
@@ -326,7 +326,7 @@
   border-radius: 999px;
   background: transparent;
   color: #fff;
-  font-family: 'Atkinson Hyperlegible', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -352,7 +352,7 @@
   min-width: 11ch;
   margin: 0;
   color: #fff;
-  font-family: 'Permanent Marker', cursive;
+  font-family: 'JetBrains Mono', monospace;
   font-size: 20px;
   font-variant-numeric: tabular-nums;
   text-align: center;

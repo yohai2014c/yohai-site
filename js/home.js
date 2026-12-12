@@ -10,7 +10,7 @@
 import { getCachedProjects, loadProjects } from './projects.js';
 import { navigateTo } from './navigation.js';
 
-const SHELL_COLORS = ['#ff5a1f', '#ffd400', '#ff4fa3', '#18c08a', '#7cc7ff', '#f4f1ea'];
+const SHELL_COLORS = ['#e9c477', '#c5f36b', '#b1a4d8', '#7fd9b0', '#8ca8c5', '#edf2f7'];
 
 const GAMES = [
   ['snake', 'Snake', 'Eat, grow, speed up. Do not touch the walls or your own tail.'],
@@ -71,9 +71,9 @@ function cassetteSVG(card, side) {
   const size = Math.max(22, Math.min(38, Math.floor(330 / (Math.max(title.length, 6) * 0.64))));
   const reel = (cx) => `
     <g class="reel" style="transform-origin:${cx}px 176px">
-      <circle cx="${cx}" cy="176" r="34" fill="#f4f1ea"/>
-      <circle cx="${cx}" cy="176" r="12" fill="#14141c"/>
-      ${[0, 60, 120, 180, 240, 300].map((deg) => `<rect x="${cx - 3}" y="146" width="6" height="14" rx="2" fill="#14141c" transform="rotate(${deg} ${cx} 176)"/>`).join('')}
+      <circle cx="${cx}" cy="176" r="34" fill="#edf2f7"/>
+      <circle cx="${cx}" cy="176" r="12" fill="#0b1208"/>
+      ${[0, 60, 120, 180, 240, 300].map((deg) => `<rect x="${cx - 3}" y="146" width="6" height="14" rx="2" fill="#0b1208" transform="rotate(${deg} ${cx} 176)"/>`).join('')}
     </g>`;
 
   return `
@@ -81,11 +81,11 @@ function cassetteSVG(card, side) {
     <rect x="6" y="6" width="388" height="248" rx="20" fill="#16161f"/>
     <rect x="6" y="6" width="388" height="248" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
     <rect x="22" y="20" width="356" height="112" rx="8" fill="${color}"/>
-    <rect x="22" y="48" width="356" height="72" fill="#f4f1ea"/>
-    <path d="M22 76H378M22 92H378M22 108H378" stroke="#14141c" stroke-opacity=".16" stroke-width="1.5"/>
+    <rect x="22" y="48" width="356" height="72" fill="#edf2f7"/>
+    <path d="M22 76H378M22 92H378M22 108H378" stroke="#0b1208" stroke-opacity=".16" stroke-width="1.5"/>
     <rect x="22" y="120" width="356" height="12" rx="0" fill="${color}"/>
-    <text x="200" y="97" text-anchor="middle" font-family="'Permanent Marker', 'Heebo', cursive" font-weight="800" font-size="${size}" fill="#14141c">${escapeXML(title)}</text>
-    <text x="34" y="40" font-family="'Permanent Marker', cursive" font-size="17" fill="#14141c">Side ${side}</text>
+    <text x="200" y="97" text-anchor="middle" font-family="'JetBrains Mono', 'Heebo', monospace" font-weight="800" font-size="${size}" fill="#0b1208">${escapeXML(title)}</text>
+    <text x="34" y="40" font-family="'JetBrains Mono', monospace" font-size="17" fill="#0b1208">Side ${side}</text>
     <rect x="70" y="140" width="260" height="72" rx="36" fill="#0b0b11"/>
     <rect x="76" y="146" width="248" height="22" rx="11" fill="#ffffff" opacity=".07"/>
     ${reel(130)}

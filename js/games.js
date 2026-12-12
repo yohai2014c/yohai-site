@@ -6,9 +6,9 @@
  */
 
 const C = {
-  wall: '#1c2fe8', deep: '#1424b8', lacquer: '#0c0d16', lacquer2: '#171827',
-  yellow: '#ffd400', orange: '#ff5a1f', pink: '#ff4fa3', green: '#18c08a',
-  sky: '#7cc7ff', paper: '#f4f1ea', ink: '#14141c'
+  wall: '#090d13', deep: '#0e141d', lacquer: '#111a25', lacquer2: '#162230',
+  yellow: '#c5f36b', orange: '#e9c477', pink: '#b1a4d8', green: '#7fd9b0',
+  sky: '#8ca8c5', paper: '#edf2f7', ink: '#0b1208'
 };
 const SHELLS = [C.orange, C.yellow, C.pink, C.green, C.sky, C.paper];
 
@@ -359,7 +359,7 @@ function startSnake(container) {
     drawParticles(ctx, parts);
     ctx.restore();
     if (slow > 0) {
-      ctx.fillStyle = C.sky; ctx.font = '700 14px Atkinson Hyperlegible, sans-serif';
+      ctx.fillStyle = C.sky; ctx.font = '700 14px Inter, sans-serif';
       ctx.fillText('SLOW', 10, 20);
     }
   }
@@ -554,7 +554,7 @@ function startBreakout(container) {
     drops.forEach((d) => {
       const col = d.kind === 'wide' ? C.green : d.kind === 'multi' ? C.pink : C.sky;
       ctx.fillStyle = col; roundRect(ctx, d.x - 14, d.y - 9, 28, 18, 9); ctx.fill();
-      ctx.fillStyle = C.ink; ctx.font = '800 12px Bricolage Grotesque, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = C.ink; ctx.font = '800 12px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(d.kind === 'wide' ? 'W' : d.kind === 'multi' ? 'x3' : 'S', d.x, d.y + 4);
     });
 
@@ -562,7 +562,7 @@ function startBreakout(container) {
     balls.forEach((b) => { ctx.fillStyle = C.paper; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); });
     drawParticles(ctx, parts);
 
-    ctx.textAlign = 'left'; ctx.fillStyle = C.paper; ctx.font = '700 15px Atkinson Hyperlegible, sans-serif';
+    ctx.textAlign = 'left'; ctx.fillStyle = C.paper; ctx.font = '700 15px Inter, sans-serif';
     ctx.fillText(`Level ${level}`, 12, 24);
     ctx.textAlign = 'right';
     ctx.fillText('Balls', W - 12 - lives * 18, 24);
@@ -673,10 +673,10 @@ function startStack(container) {
 
     drawParticles(ctx, parts.map((p) => ({ ...p, y: p.y + base - blocks.length * BH + BH })));
 
-    ctx.fillStyle = C.paper; ctx.font = '800 72px Bricolage Grotesque, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = C.paper; ctx.font = '800 72px Space Grotesk, sans-serif'; ctx.textAlign = 'center';
     ctx.globalAlpha = 0.9; ctx.fillText(String(score), W / 2, 90); ctx.globalAlpha = 1;
     if (flash > 0) { ctx.fillStyle = `rgba(255,255,255,${flash})`; ctx.fillRect(0, 0, W, H); }
-    if (combo >= 2) { ctx.fillStyle = C.yellow; ctx.font = '700 18px Permanent Marker, cursive'; ctx.fillText(`Perfect x${combo}`, W / 2, 124); }
+    if (combo >= 2) { ctx.fillStyle = C.yellow; ctx.font = '700 18px JetBrains Mono, monospace'; ctx.fillText(`Perfect x${combo}`, W / 2, 124); }
   }
 
   reset();
@@ -946,8 +946,8 @@ function startTicTacToe(container) {
   });
 
   const mark = (v) => (v === 'X'
-    ? '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="ttt-draw" d="M8 8L32 32M32 8L8 32" fill="none" stroke="#ffd400" stroke-width="6" stroke-linecap="round"/></svg>'
-    : '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ttt-draw" cx="20" cy="20" r="12" fill="none" stroke="#ff4fa3" stroke-width="6"/></svg>');
+    ? '<svg viewBox="0 0 40 40" aria-hidden="true"><path class="ttt-draw" d="M8 8L32 32M32 8L8 32" fill="none" stroke="#c5f36b" stroke-width="6" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="ttt-draw" cx="20" cy="20" r="12" fill="none" stroke="#b1a4d8" stroke-width="6"/></svg>');
 
   function render(line = []) {
     const focusAt = [...board.children].indexOf(document.activeElement);
@@ -1037,12 +1037,12 @@ function startTicTacToe(container) {
 ========================================= */
 
 const ART = {
-  snake: `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 70H70V30H120V60" fill="none" stroke="#ffd400" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="60" r="0" /><circle cx="138" cy="80" r="8" fill="#ff4fa3"/><circle cx="116" cy="26" r="2.6" fill="#14141c"/><circle cx="124" cy="26" r="2.6" fill="#14141c"/></svg>`,
-  breakout: `<svg viewBox="0 0 160 100" aria-hidden="true"><g><rect x="14" y="12" width="30" height="12" rx="3" fill="#ff4fa3"/><rect x="48" y="12" width="30" height="12" rx="3" fill="#ff5a1f"/><rect x="82" y="12" width="30" height="12" rx="3" fill="#ffd400"/><rect x="116" y="12" width="30" height="12" rx="3" fill="#18c08a"/><rect x="31" y="28" width="30" height="12" rx="3" fill="#7cc7ff"/><rect x="99" y="28" width="30" height="12" rx="3" fill="#f4f1ea"/></g><circle cx="86" cy="64" r="6" fill="#f4f1ea"/><rect x="52" y="86" width="56" height="8" rx="4" fill="#ffd400"/></svg>`,
-  stack: `<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="50" y="76" width="60" height="14" fill="#ff5a1f"/><rect x="56" y="60" width="54" height="14" fill="#ffd400"/><rect x="56" y="44" width="48" height="14" fill="#ff4fa3"/><rect x="62" y="28" width="42" height="14" fill="#18c08a"/><rect x="82" y="12" width="40" height="14" fill="#7cc7ff"/></svg>`,
-  memory: `<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="22" y="14" width="52" height="34" rx="6" fill="#f4f1ea"/><circle cx="48" cy="31" r="10" fill="#ff4fa3"/><rect x="86" y="14" width="52" height="34" rx="6" fill="#f4f1ea"/><path d="M112 20l10 22h-20z" fill="#18c08a"/><rect x="22" y="54" width="52" height="34" rx="6" fill="#14141c" stroke="#f4f1ea" stroke-width="3"/><rect x="86" y="54" width="52" height="34" rx="6" fill="#f4f1ea"/><rect x="100" y="62" width="24" height="18" rx="3" fill="#ffd400"/></svg>`,
-  reaction: `<svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="80" cy="50" r="38" fill="#18c08a"/><circle cx="80" cy="50" r="26" fill="none" stroke="#14141c" stroke-opacity=".25" stroke-width="5"/><path d="M72 36l22 14-22 14z" fill="#14141c"/></svg>`,
-  tictactoe: `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M62 10V90M98 10V90M32 38H128M32 66H128" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/><path d="M38 14l18 18M56 14L38 32" stroke="#ffd400" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="52" r="9" fill="none" stroke="#ff4fa3" stroke-width="6"/><path d="M106 72l16 16M122 72l-16 16" stroke="#ffd400" stroke-width="6" stroke-linecap="round"/></svg>`
+  snake: `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 70H70V30H120V60" fill="none" stroke="#c5f36b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="60" r="0" /><circle cx="138" cy="80" r="8" fill="#b1a4d8"/><circle cx="116" cy="26" r="2.6" fill="#0b1208"/><circle cx="124" cy="26" r="2.6" fill="#0b1208"/></svg>`,
+  breakout: `<svg viewBox="0 0 160 100" aria-hidden="true"><g><rect x="14" y="12" width="30" height="12" rx="3" fill="#b1a4d8"/><rect x="48" y="12" width="30" height="12" rx="3" fill="#e9c477"/><rect x="82" y="12" width="30" height="12" rx="3" fill="#c5f36b"/><rect x="116" y="12" width="30" height="12" rx="3" fill="#7fd9b0"/><rect x="31" y="28" width="30" height="12" rx="3" fill="#8ca8c5"/><rect x="99" y="28" width="30" height="12" rx="3" fill="#edf2f7"/></g><circle cx="86" cy="64" r="6" fill="#edf2f7"/><rect x="52" y="86" width="56" height="8" rx="4" fill="#c5f36b"/></svg>`,
+  stack: `<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="50" y="76" width="60" height="14" fill="#e9c477"/><rect x="56" y="60" width="54" height="14" fill="#c5f36b"/><rect x="56" y="44" width="48" height="14" fill="#b1a4d8"/><rect x="62" y="28" width="42" height="14" fill="#7fd9b0"/><rect x="82" y="12" width="40" height="14" fill="#8ca8c5"/></svg>`,
+  memory: `<svg viewBox="0 0 160 100" aria-hidden="true"><rect x="22" y="14" width="52" height="34" rx="6" fill="#edf2f7"/><circle cx="48" cy="31" r="10" fill="#b1a4d8"/><rect x="86" y="14" width="52" height="34" rx="6" fill="#edf2f7"/><path d="M112 20l10 22h-20z" fill="#7fd9b0"/><rect x="22" y="54" width="52" height="34" rx="6" fill="#0b1208" stroke="#edf2f7" stroke-width="3"/><rect x="86" y="54" width="52" height="34" rx="6" fill="#edf2f7"/><rect x="100" y="62" width="24" height="18" rx="3" fill="#c5f36b"/></svg>`,
+  reaction: `<svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="80" cy="50" r="38" fill="#7fd9b0"/><circle cx="80" cy="50" r="26" fill="none" stroke="#0b1208" stroke-opacity=".25" stroke-width="5"/><path d="M72 36l22 14-22 14z" fill="#0b1208"/></svg>`,
+  tictactoe: `<svg viewBox="0 0 160 100" aria-hidden="true"><path d="M62 10V90M98 10V90M32 38H128M32 66H128" stroke="#edf2f7" stroke-width="5" stroke-linecap="round"/><path d="M38 14l18 18M56 14L38 32" stroke="#c5f36b" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="52" r="9" fill="none" stroke="#b1a4d8" stroke-width="6"/><path d="M106 72l16 16M122 72l-16 16" stroke="#c5f36b" stroke-width="6" stroke-linecap="round"/></svg>`
 };
 
 const GAMES = [
