@@ -37,10 +37,6 @@ table {
 
 /* Tablet */
 @media (max-width: 1000px) {
-  .sidebar {
-    flex-basis: 215px;
-    width: 215px;
-  }
 
   .main-wrapper {
     padding-left: 13px;
@@ -68,31 +64,7 @@ table {
     width: 100%;
   }
 
-  .sidebar {
-    position: fixed;
-    inset: 10px auto 10px 10px;
-    z-index: 1001;
-    display: flex;
-    flex-direction: column;
-    width: min(290px, calc(100vw - 55px));
-    height: auto;
-    min-height: 0;
-    max-height: calc(100dvh - 20px);
-    margin: 0;
-    padding: 20px 15px;
-    overflow-y: auto;
-    border: 1px solid rgba(72, 228, 242, .18);
-    border-radius: 20px;
-    background: #0d1526;
-    box-shadow: 20px 0 60px rgba(0, 0, 0, .4);
-    transform: translateX(calc(-100% - 25px));
-    transition: transform .25s ease;
-  }
 
-  .sidebar.open,
-  .sidebar.is-open {
-    transform: translateX(0);
-  }
 
   .sidebar-nav {
     display: flex;
@@ -109,31 +81,10 @@ table {
     font-size: 14px;
   }
 
-  .nav-section-label {
-    margin-top: 20px;
-  }
 
-  .sidebar-footer {
-    margin-top: auto;
-    padding-top: 20px;
-  }
 
-  .sidebar-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: none;
-    background: rgba(0, 0, 0, .68);
-    backdrop-filter: blur(4px);
-  }
 
-  .sidebar-backdrop.visible {
-    display: block;
-  }
 
-  .sidebar-backdrop[hidden] {
-    display: none;
-  }
 
   .main-wrapper {
     width: 100%;
@@ -540,95 +491,3 @@ table {
   }
 }
 
-/* =========================================
-   MOBILE FIXED BOTTOM NAVIGATION
-========================================= */
-
-@media (max-width: 760px) {
-  body {
-    padding-bottom: 82px;
-  }
-
-  #app-sidebar {
-    position: fixed;
-    inset: auto 0 0 0;
-    z-index: 1001;
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: none;
-    min-height: 0;
-    margin: 0;
-    padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
-    overflow: visible;
-    border: 0;
-    border-top: 1px solid rgba(34, 211, 238, .2);
-    border-radius: 17px 17px 0 0;
-    background: rgba(9, 16, 30, .97);
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, .3);
-    backdrop-filter: blur(18px);
-    transform: none !important;
-  }
-
-  #app-sidebar .sidebar-header,
-  #app-sidebar .sidebar-footer,
-  #app-sidebar .nav-section-label,
-  #sidebar-backdrop,
-  #sidebar-toggle-btn,
-  #sidebar-close-btn {
-    display: none !important;
-  }
-
-  #app-sidebar .sidebar-nav {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: space-around;
-    gap: 2px;
-    width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  #app-sidebar .sidebar-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  #app-sidebar .nav-item {
-    display: flex;
-    flex: 1 0 62px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    min-width: 0;
-    min-height: 57px;
-    padding: 7px 3px;
-    border: 0;
-    border-radius: 11px;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 10px;
-    white-space: nowrap;
-  }
-
-  #app-sidebar .nav-item.active {
-    background: rgba(34, 211, 238, .11);
-    color: #67e8f9;
-  }
-
-  #app-sidebar .nav-icon {
-    font-size: 20px;
-    line-height: 1;
-  }
-
-  .main-wrapper {
-    padding-bottom: 10px;
-  }
-}
-
-
-/* Portfolio home layout overrides */
-@media (max-width: 760px) {
-  .cards-grid.portfolio-featured-grid { grid-template-columns: 1fr; }
-}
