@@ -9,7 +9,8 @@ import { getAuthState } from './auth.js';
 const PAGE_TITLES = {
   home: 'Home',
   projects: 'Projects',
-  games: 'Games',\n  nfc: 'NFC Tools',
+  games: 'Games',
+  nfc: 'NFC Tools',
   community: 'Community',
   profile: 'My Profile',
   admin: 'Admin Panel',
