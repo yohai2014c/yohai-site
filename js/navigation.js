@@ -10,6 +10,7 @@ const PAGE_TITLES = {
   home: 'Home',
   projects: 'Projects',
   games: 'Games',
+  nfc: 'NFC Tools',
   community: 'Community',
   profile: 'My Profile',
   admin: 'Admin Panel',

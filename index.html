@@ -93,6 +93,11 @@
           <span>Mini Games</span>
         </button>
 
+        <button class="nav-item" data-nav="nfc">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a7 7 0 0 1 10 0M4 4a11 11 0 0 1 16 0M10 10a3 3 0 0 1 4 0M12 13v8"/></svg></span>
+          <span>NFC Tools</span>
+        </button>
+
         <button class="nav-item" data-nav="community">
           <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg></span>
           <span>Community</span>
@@ -267,8 +272,25 @@
           <div class="page-header-bar">
             <div>
               <h1 class="page-title">Cyber Arcade</h1>
-              <p class="page-subtitle">Six playable mini games.</p>
+              <p class="page-subtitle">26 mini games, organized so you can find your next challenge.</p>
             </div>
+          </div>
+
+          <div class="games-toolbar glass-panel">
+            <label class="games-search-wrap" for="games-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="games-search" class="form-input" type="search" placeholder="Search games..." autocomplete="off">
+            </label>
+            <label class="games-filter-wrap" for="games-category">
+              <span class="mono-xs">CATEGORY</span>
+              <select id="games-category" class="form-select">
+                <option value="all">All games</option>
+                <option value="arcade">Arcade & action</option>
+                <option value="puzzle">Puzzle & brain</option>
+                <option value="multiplayer">Two players</option>
+              </select>
+            </label>
+            <span id="games-result-count" class="games-result-count mono-xs" aria-live="polite">26 GAMES</span>
           </div>
 
           <div class="games-grid">
@@ -322,6 +344,89 @@
             </div>
             <div id="game-container" class="game-play-area"></div>
           </div>
+        </section>
+
+        <!-- NFC TOOLS -->
+        <section id="page-nfc" class="page-view" hidden>
+          <div class="page-header-bar">
+            <div>
+              <h1 class="page-title">NFC Studio</h1>
+              <p class="page-subtitle">Prepare NFC data on your computer, then read or write tags with your phone.</p>
+            </div>
+          </div>
+
+          <div class="nfc-notice glass-panel">
+            <strong>How it works</strong>
+            <p>Use a QR code or a link to move data between this computer and your phone. The phone performs the actual NFC scan or write.</p>
+            <p class="mono-xs">NFC writing and reading require a supported Android phone, Chrome, and a secure HTTPS connection. iPhone and unsupported browsers may not offer Web NFC.</p>
+          </div>
+
+          <div class="nfc-mode-tabs" role="tablist" aria-label="NFC actions">
+            <button type="button" class="nfc-mode-btn active" data-nfc-mode="write" role="tab" aria-selected="true">Write a tag</button>
+            <button type="button" class="nfc-mode-btn" data-nfc-mode="read" role="tab" aria-selected="false">Read a tag</button>
+            <button type="button" class="nfc-mode-btn" data-nfc-mode="transfer" role="tab" aria-selected="false">Receive on computer</button>
+          </div>
+
+          <section class="nfc-panel glass-panel" id="nfc-write-panel" data-nfc-panel="write">
+            <div class="nfc-panel-heading">
+              <div><span class="nfc-eyebrow mono-xs">01 / COMPUTER → PHONE</span><h2>Prepare data to write</h2></div>
+              <span class="nfc-step-number">01</span>
+            </div>
+            <label class="form-label" for="nfc-write-data">Text or web address</label>
+            <textarea id="nfc-write-data" class="form-textarea nfc-data-input" rows="4" maxlength="1800" placeholder="Type a message, URL, contact note, or other text..."></textarea>
+            <div class="nfc-actions-row">
+              <button id="nfc-create-transfer" type="button" class="btn btn-primary">Create phone transfer</button>
+              <button id="nfc-write-phone" type="button" class="btn btn-ghost">Write on this phone</button>
+            </div>
+            <div id="nfc-write-transfer" class="nfc-transfer-result" hidden>
+              <div><h3>Open this on your phone</h3><p class="mono-xs">Scan the QR code or open the link. Then tap Write to NFC and hold the phone near the tag.</p></div>
+              <div id="nfc-write-qr" class="nfc-qr" aria-label="QR code for phone transfer"></div>
+              <div class="nfc-link-row"><input id="nfc-write-link" class="form-input" type="url" readonly aria-label="Phone transfer link"><button id="nfc-copy-write-link" type="button" class="btn btn-ghost">Copy link</button></div>
+            </div>
+            <p id="nfc-write-status" class="nfc-status" role="status" aria-live="polite">Enter some data to get started.</p>
+          </section>
+
+          <section class="nfc-panel glass-panel" id="nfc-read-panel" data-nfc-panel="read" hidden>
+            <div class="nfc-panel-heading">
+              <div><span class="nfc-eyebrow mono-xs">02 / TAG → PHONE</span><h2>Read an NFC tag</h2></div>
+              <span class="nfc-step-number">02</span>
+            </div>
+            <p>Open this page on your NFC-enabled phone, then start scanning and hold the phone near the tag.</p>
+            <button id="nfc-start-read" type="button" class="btn btn-primary">Start NFC scan</button>
+            <div id="nfc-read-result" class="nfc-read-result" hidden>
+              <label class="form-label" for="nfc-read-data">Tag contents</label>
+              <textarea id="nfc-read-data" class="form-textarea nfc-data-input" rows="5" readonly></textarea>
+              <div class="nfc-actions-row">
+                <button id="nfc-share-read" type="button" class="btn btn-primary">Share to computer</button>
+                <button id="nfc-copy-read" type="button" class="btn btn-ghost">Copy contents</button>
+              </div>
+              <div id="nfc-read-transfer" class="nfc-transfer-result" hidden>
+                <h3>Show this QR code to your computer</h3>
+                <div id="nfc-read-qr" class="nfc-qr"></div>
+                <div class="nfc-link-row"><input id="nfc-read-link" class="form-input" type="url" readonly aria-label="Read result link"><button id="nfc-copy-read-link" type="button" class="btn btn-ghost">Copy link</button></div>
+              </div>
+            </div>
+            <p id="nfc-read-status" class="nfc-status" role="status" aria-live="polite">NFC scanning has not started.</p>
+          </section>
+
+          <section class="nfc-panel glass-panel" id="nfc-transfer-panel" data-nfc-panel="transfer" hidden>
+            <div class="nfc-panel-heading">
+              <div><span class="nfc-eyebrow mono-xs">03 / PHONE → COMPUTER</span><h2>Receive a phone scan</h2></div>
+              <span class="nfc-step-number">03</span>
+            </div>
+            <p>After reading a tag on your phone, show its QR code here or open the shared link on this computer.</p>
+            <div class="nfc-actions-row">
+              <button id="nfc-start-camera" type="button" class="btn btn-primary">Scan phone QR with camera</button>
+              <button id="nfc-stop-camera" type="button" class="btn btn-ghost" disabled>Stop camera</button>
+            </div>
+            <video id="nfc-camera" class="nfc-camera" playsinline muted hidden></video>
+            <div id="nfc-computer-result" class="nfc-computer-result" hidden>
+              <label class="form-label" for="nfc-computer-data">Received tag contents</label>
+              <textarea id="nfc-computer-data" class="form-textarea nfc-data-input" rows="5" readonly></textarea>
+              <button id="nfc-copy-computer" type="button" class="btn btn-ghost">Copy received data</button>
+            </div>
+            <p id="nfc-transfer-status" class="nfc-status" role="status" aria-live="polite">Camera access is optional; opening the shared link also works.</p>
+          </section>
         </section>
 
         <!-- COMMUNITY -->
@@ -616,6 +721,7 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <!-- Application entry point -->
   <script type="module" src="./js/app.js"></script>
 </body>

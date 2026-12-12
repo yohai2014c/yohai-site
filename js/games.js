@@ -94,7 +94,23 @@ function startSnake(container) {
   const score = createElement('p', 'game-score', 'Score: 0');
   const restart = addButton(container, 'Restart', () => startGame('snake'));
 
-  container.append(score, board, restart);
+  const controls = createElement('div', 'snake-touch-controls');
+  const directions = [
+    { label: '↑', x: 0, y: -1, name: 'Up' },
+    { label: '←', x: -1, y: 0, name: 'Left' },
+    { label: '↓', x: 0, y: 1, name: 'Down' },
+    { label: '→', x: 1, y: 0, name: 'Right' }
+  ];
+  directions.forEach(({ label, x, y, name }) => {
+    const button = createElement('button', 'game-button snake-direction', label);
+    button.type = 'button';
+    button.setAttribute('aria-label', name);
+    button.addEventListener('click', () => {
+      if (x !== -direction.x || y !== -direction.y) nextDirection = { x, y };
+    });
+    controls.appendChild(button);
+  });
+  container.append(score, board, controls, restart);
 
   const size = 12;
   let snake = [{ x: 5, y: 5 }];
@@ -622,4 +638,9 @@ initializeGames=function(){
  if(grid)Object.entries(EXTRA_GAMES).forEach(([id,m])=>{if(grid.querySelector('[data-game="'+id+'"]'))return;const card=extraNode('button','game-select-card glass-panel');card.type='button';card.dataset.game=id;card.append(extraNode('div','game-icon',m[1]),extraNode('h3','',m[0]),extraNode('p','',m[2]),extraNode('span','mono-xs','PLAY GAME →'));card.addEventListener('click',()=>startGame(id));grid.append(card);});
  const sub=document.querySelector('#page-games .page-subtitle');if(sub)sub.textContent='26 playable mini games — choose your challenge.';
  const stat=document.querySelector('#page-home .stats-grid .stat-card:last-child .stat-value');if(stat)stat.textContent='26';
+ const categories={snake:'arcade',memory:'puzzle',reaction:'arcade',clicker:'arcade',breakout:'arcade',tictactoe:'multiplayer',whack:'arcade',color:'puzzle',guess:'puzzle',rps:'multiplayer',lights:'puzzle',math:'puzzle',aim:'arcade',dodge:'arcade',pong:'multiplayer',simon:'puzzle',typing:'puzzle',higher:'puzzle',sequence:'puzzle',maze:'puzzle',merge:'puzzle',connect:'multiplayer',scramble:'puzzle',quiz:'puzzle',tap:'arcade',odd:'puzzle'};
+ if(grid)grid.querySelectorAll('[data-game]').forEach(card=>{card.dataset.gameCategory=categories[card.dataset.game]||'arcade';});
+ const search=document.getElementById('games-search'),filter=document.getElementById('games-category'),count=document.getElementById('games-result-count');
+ const applyFilters=()=>{if(!grid)return;const term=(search?.value||'').trim().toLowerCase(),category=filter?.value||'all';let visible=0;grid.querySelectorAll('[data-game]').forEach(card=>{const matchesText=card.textContent.toLowerCase().includes(term),matchesCategory=category==='all'||card.dataset.gameCategory===category;const show=matchesText&&matchesCategory;card.hidden=!show;if(show)visible++;});if(count)count.textContent=visible+' / 26 GAMES';};
+ search?.addEventListener('input',applyFilters);filter?.addEventListener('change',applyFilters);applyFilters();
 };
