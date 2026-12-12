@@ -108,7 +108,8 @@ async function initializeApp() {
     initializeSettings();
     initializeProjects();
     initializeCommunity();
-    initializeGames();\n    initializeNFC();
+    initializeGames();
+    initializeNFC();
     initializeAdmin();
     initializeContactForm();
     initializeAuthInterface();
