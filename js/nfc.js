@@ -2,6 +2,8 @@
  * NFC Studio — Web NFC on supported phones, QR/link hand-off between devices.
  * The desktop browser never pretends to write to a remote phone or tag itself.
  */
+import { navigateTo } from "./navigation.js";
+
 const $ = (id) => document.getElementById(id);
 let activeReader = null;
 let cameraStream = null;
@@ -92,6 +94,7 @@ function handleIncomingTransfer() {
   const params = new URLSearchParams(window.location.search);
   const writeValue = params.get('nfc-write');
   const readValue = params.get('nfc-read');
+  if (writeValue !== null || readValue !== null) navigateTo('nfc');
   if (writeValue !== null) {
     $('nfc-write-data').value = writeValue;
     setMode('write');
