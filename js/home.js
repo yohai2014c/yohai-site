@@ -63,39 +63,35 @@ function escapeXML(value) {
   })[char]);
 }
 
-/* ---------- the cassette, drawn as SVG ---------- */
+/* ---------- the window the current card sits in ---------- */
 
-function cassetteSVG(card, side) {
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+function windowHTML(card, side) {
   const color = colorFor(card);
-  const title = clip(card.title, 16);
-  const size = Math.max(22, Math.min(38, Math.floor(330 / (Math.max(title.length, 6) * 0.64))));
-  const reel = (cx) => `
-    <g class="reel" style="transform-origin:${cx}px 176px">
-      <circle cx="${cx}" cy="176" r="34" fill="#edf2f7"/>
-      <circle cx="${cx}" cy="176" r="12" fill="#0b1208"/>
-      ${[0, 60, 120, 180, 240, 300].map((deg) => `<rect x="${cx - 3}" y="146" width="6" height="14" rx="2" fill="#0b1208" transform="rotate(${deg} ${cx} 176)"/>`).join('')}
-    </g>`;
+  const title = String(card.title || '').trim();
+  const letter = escapeXML(Array.from(title)[0] || '·');
+  const kind = card.id === 'loading' ? 'Loading' : card.id === 'problem' ? 'Problem' : side === 'B' ? 'Game' : 'Project';
+  const address = card.url ? hostOf(card.url) : side === 'B' ? 'yohai.is-a.dev/games' : 'yohai.is-a.dev';
 
   return `
-  <svg viewBox="0 0 400 260" role="presentation" focusable="false">
-    <rect x="6" y="6" width="388" height="248" rx="20" fill="#16161f"/>
-    <rect x="6" y="6" width="388" height="248" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
-    <rect x="22" y="20" width="356" height="112" rx="8" fill="${color}"/>
-    <rect x="22" y="48" width="356" height="72" fill="#edf2f7"/>
-    <path d="M22 76H378M22 92H378M22 108H378" stroke="#0b1208" stroke-opacity=".16" stroke-width="1.5"/>
-    <rect x="22" y="120" width="356" height="12" rx="0" fill="${color}"/>
-    <text x="200" y="97" text-anchor="middle" font-family="'JetBrains Mono', 'Heebo', monospace" font-weight="800" font-size="${size}" fill="#0b1208">${escapeXML(title)}</text>
-    <text x="34" y="40" font-family="'JetBrains Mono', monospace" font-size="17" fill="#0b1208">Side ${side}</text>
-    <rect x="70" y="140" width="260" height="72" rx="36" fill="#0b0b11"/>
-    <rect x="76" y="146" width="248" height="22" rx="11" fill="#ffffff" opacity=".07"/>
-    ${reel(130)}
-    ${reel(270)}
-    <path d="M118 232 L142 216 H258 L282 232 V248 H118 Z" fill="#0b0b11"/>
-    <circle cx="146" cy="236" r="5" fill="#16161f"/>
-    <circle cx="254" cy="236" r="5" fill="#16161f"/>
-    <circle cx="200" cy="236" r="5" fill="#16161f"/>
-    ${[[18, 16], [382, 16], [18, 244], [382, 244]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#2a2a36"/><path d="M${x - 3} ${y - 3}L${x + 3} ${y + 3}" stroke="#0b0b11" stroke-width="1.5"/>`).join('')}
-  </svg>`;
+  <div class="deck-window" style="--card-color:${color}" role="presentation">
+    <div class="deck-window-bar">
+      <span class="deck-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="deck-window-url" dir="ltr">${escapeXML(address || 'yohai.is-a.dev')}</span>
+    </div>
+    <div class="deck-window-body">
+      <span class="deck-window-kind">${kind}</span>
+      <span class="deck-window-letter" aria-hidden="true">${letter}</span>
+      <strong class="deck-window-title" dir="auto">${escapeXML(clip(title, 60))}</strong>
+    </div>
+  </div>`;
 }
 
 /* ---------- cards ---------- */
@@ -135,7 +131,7 @@ function renderCard() {
   const card = state.cards[state.index];
   if (!card) return;
 
-  $('tape').innerHTML = cassetteSVG(card, state.side);
+  $('tape').innerHTML = windowHTML(card, state.side);
   $('card-name').textContent = card.title;
   $('card-desc').textContent = card.text;
 
@@ -206,7 +202,7 @@ function showStatusCard(kind) {
   const failed = kind === 'failed';
   state.cards = [];
 
-  $('tape').innerHTML = cassetteSVG(
+  $('tape').innerHTML = windowHTML(
     { id: failed ? 'problem' : 'loading', title: failed ? 'Jammed' : 'Rewinding' },
     state.side
   );

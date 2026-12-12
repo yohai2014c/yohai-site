@@ -143,8 +143,8 @@ a:hover { color: var(--yellow-hi); }
 .brand-link:hover { color: #fff; }
 
 .brand-mark {
-  width: 36px;
-  height: 25px;
+  width: 32px;
+  height: 32px;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
