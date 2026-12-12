@@ -5,6 +5,16 @@
  */
 
 const TOAST_DURATION = 3500;
+const TOAST_TIMES = { short: 2200, normal: 3500, long: 7000 };
+
+// The preference is read straight from storage so this file needs no import.
+function toastPrefs() {
+  try {
+    return JSON.parse(localStorage.getItem('yohai_dev_preferences') || '{}') || {};
+  } catch {
+    return {};
+  }
+}
 
 function getToastContainer() {
   let container = document.getElementById('toast-container');
@@ -20,6 +30,12 @@ function getToastContainer() {
 }
 
 export function showToast(message, type = 'info', duration = TOAST_DURATION) {
+  const prefs = toastPrefs();
+  const urgent = type === 'error';
+  if (prefs.toastMode === 'off' && !urgent) return null;
+  if (prefs.toastMode === 'errors' && !urgent) return null;
+  if (duration === TOAST_DURATION && TOAST_TIMES[prefs.toastTime]) duration = TOAST_TIMES[prefs.toastTime];
+
   const container = getToastContainer();
 
   const allowedTypes = ['success', 'error', 'warning', 'info'];
