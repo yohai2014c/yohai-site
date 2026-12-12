@@ -94,7 +94,23 @@ function startSnake(container) {
   const score = createElement('p', 'game-score', 'Score: 0');
   const restart = addButton(container, 'Restart', () => startGame('snake'));
 
-  container.append(score, board, restart);
+  const controls = createElement('div', 'snake-touch-controls');
+  const directions = [
+    { label: '↑', x: 0, y: -1, name: 'Up' },
+    { label: '←', x: -1, y: 0, name: 'Left' },
+    { label: '↓', x: 0, y: 1, name: 'Down' },
+    { label: '→', x: 1, y: 0, name: 'Right' }
+  ];
+  directions.forEach(({ label, x, y, name }) => {
+    const button = createElement('button', 'game-button snake-direction', label);
+    button.type = 'button';
+    button.setAttribute('aria-label', name);
+    button.addEventListener('click', () => {
+      if (x !== -direction.x || y !== -direction.y) nextDirection = { x, y };
+    });
+    controls.appendChild(button);
+  });
+  container.append(score, board, controls, restart);
 
   const size = 12;
   let snake = [{ x: 5, y: 5 }];
