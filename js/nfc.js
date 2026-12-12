@@ -2,6 +2,8 @@
  * NFC Studio — Web NFC on supported phones, QR/link hand-off between devices.
  * The desktop browser never pretends to write to a remote phone or tag itself.
  */
+import { navigateTo } from './navigation.js';
+
 const $ = (id) => document.getElementById(id);
 let activeReader = null;
 let cameraStream = null;
@@ -71,20 +73,28 @@ function setMode(mode) {
 async function writeCurrentPayload(value, statusId = 'nfc-write-status') {
   const content = String(value || '').trim();
   if (!content) {
-    setStatus(statusId, 'Enter some text or a web address first.', 'error');
+    setStatus(statusId, 'Type the text or web address you want to save to the NFC tag.', 'error');
+    $('nfc-write-data')?.focus();
     return;
   }
   if (!supportsWebNfc()) {
-    setStatus(statusId, 'This browser cannot write NFC. Open this transfer on a supported Android phone using Chrome over HTTPS.', 'error');
+    setStatus(statusId, 'NFC writing is not supported in this browser. Use Chrome on a supported Android phone over HTTPS, turn on NFC, and try again.', 'error');
     return;
   }
   try {
+    setStatus(statusId, 'Ready. Hold the phone near the NFC tag and keep it there until writing finishes.');
     const reader = new NDEFReader();
     const isUrl = /^https?:\/\//i.test(content);
     await reader.write({ records: [{ recordType: isUrl ? 'url' : 'text', data: content }] });
-    setStatus(statusId, 'Written successfully. You can remove the phone from the tag.', 'success');
+    setStatus(statusId, 'Written successfully. The NFC tag now contains your text.', 'success');
   } catch (error) {
-    const message = error.name === 'NotAllowedError' ? 'NFC permission was denied. Allow NFC access and try again.' : error.name === 'NotSupportedError' ? 'This phone or tag does not support this NFC operation.' : (error.message || 'NFC write failed. Try again.');
+    const message = error.name === 'NotAllowedError'
+      ? 'NFC permission was denied. Allow NFC access in the browser and try again.'
+      : error.name === 'NotSupportedError'
+        ? 'This phone or tag does not support this NFC operation.'
+        : error.name === 'AbortError'
+          ? 'Writing was cancelled. Tap Write to NFC and try again.'
+          : (error.message || 'NFC write failed. Check that NFC is enabled and try again.');
     setStatus(statusId, message, 'error');
   }
 }
@@ -92,23 +102,30 @@ function handleIncomingTransfer() {
   const params = new URLSearchParams(window.location.search);
   const writeValue = params.get('nfc-write');
   const readValue = params.get('nfc-read');
+
+  // A transfer link opens the site at its default Home page. Navigate to NFC
+  // before showing the transferred data, otherwise the phone sees no NFC UI.
+  if (writeValue !== null || readValue !== null) navigateTo('nfc');
+
   if (writeValue !== null) {
-    $('nfc-write-data').value = writeValue;
+    const input = $('nfc-write-data');
+    if (input) input.value = writeValue;
     setMode('write');
-    $('nfc-write-transfer').hidden = false;
-    setStatus('nfc-write-status', 'Transfer received. On this phone, tap Write to NFC and hold it near the tag.', 'success');
-    $('nfc-write-phone').focus({ preventScroll: true });
+    const transfer = $('nfc-write-transfer');
+    if (transfer) transfer.hidden = true;
+    setStatus('nfc-write-status', 'Text received from your computer. Check the text below, then tap “Write on this phone” and hold the phone near the NFC tag.', 'success');
+    $('nfc-write-phone')?.focus({ preventScroll: true });
   }
   if (readValue !== null) {
-    $('nfc-computer-data').value = readValue;
-    $('nfc-computer-result').hidden = false;
+    if ($('nfc-computer-data')) $('nfc-computer-data').value = readValue;
+    if ($('nfc-computer-result')) $('nfc-computer-result').hidden = false;
     setMode('transfer');
     setStatus('nfc-transfer-status', 'Tag data received from the shared QR code or link.', 'success');
   }
 }
 function startNfcScan() {
   if (!supportsWebNfc()) {
-    setStatus('nfc-read-status', 'Web NFC is not available here. Open this page on a supported Android phone in Chrome over HTTPS.', 'error');
+    setStatus('nfc-read-status', 'Web NFC is not available here. Use Chrome on a supported Android phone over HTTPS, with NFC turned on.', 'error');
     return;
   }
   try {
@@ -188,14 +205,18 @@ export function initializeNFC() {
   document.querySelectorAll('[data-nfc-mode]').forEach((button) => button.addEventListener('click', () => setMode(button.dataset.nfcMode)));
   $('nfc-create-transfer')?.addEventListener('click', () => {
     const value = $('nfc-write-data').value.trim();
-    if (!value) return setStatus('nfc-write-status', 'Enter some text or a web address first.', 'error');
+    if (!value) {
+      setStatus('nfc-write-status', 'Type the text or web address you want to save to the NFC tag.', 'error');
+      $('nfc-write-data')?.focus();
+      return;
+    }
     const link = makeTransferUrl('nfc-write', value);
     $('nfc-write-link').value = link;
     $('nfc-write-transfer').hidden = false;
     showQr('nfc-write-qr', link);
-    setStatus('nfc-write-status', 'Transfer ready. Scan the QR code or open the link on your phone.', 'success');
+    setStatus('nfc-write-status', 'Transfer ready. Scan the QR code with your phone. The phone will open this text in NFC Studio.', 'success');
   });
-  $('nfc-write-phone')?.addEventListener('click', () => writeCurrentPayload($('nfc-write-data').value));
+  $('nfc-write-phone')?.addEventListener('click', () => writeCurrentPayload($('nfc-write-data')?.value));
   $('nfc-copy-write-link')?.addEventListener('click', () => copyValue($('nfc-write-link').value, 'nfc-write-status'));
   $('nfc-start-read')?.addEventListener('click', startNfcScan);
   $('nfc-share-read')?.addEventListener('click', shareReadResult);
@@ -207,6 +228,6 @@ export function initializeNFC() {
   window.addEventListener('pagehide', stopCamera);
   handleIncomingTransfer();
   if (!supportsWebNfc()) {
-    setStatus('nfc-read-status', 'This device/browser may not support Web NFC. The QR and link transfer tools still work.');
+    setStatus('nfc-read-status', 'This browser may not support Web NFC. QR and link transfers still work; NFC reading/writing requires supported Android Chrome over HTTPS.');
   }
 }
