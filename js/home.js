@@ -231,8 +231,11 @@ function showStatusCard(kind) {
 
 /* ---------- flipping, trail and addresses ---------- */
 
-function addressFor(card) {
-  return `#home/${encodeURIComponent(card.id)}`;
+// The address stays short (#home). Which tape is showing lives in the history
+// entry's state, so Back and Forward still step through tapes. Old links of the
+// form #home/<id> still open the right tape (see hashId).
+function addressFor() {
+  return '#home';
 }
 
 function homeIsActive() {
@@ -328,10 +331,10 @@ function chooseSide(side) {
   insert(() => setSide(side));
 }
 
-function onPopState() {
+function onPopState(event) {
   if (!homeIsActive() || !state.loaded) return;
 
-  const id = hashId();
+  const id = event?.state?.card ?? hashId();
   const found = id ? findInAnySide(id) : null;
 
   if (!found) {
