@@ -27,3 +27,15 @@ Run `05_contact_messages.sql` in the Supabase SQL Editor after the core setup. I
 - Visitors can submit a name, email address and message without signing in.
 - Only authenticated Admin/Owner accounts can read or delete messages.
 - Messages appear in **Admin Panel → Messages**.
+
+## Admin Permissions and the About Page
+
+Run `07_admin_permissions.sql` after the scripts above. It is safe to run again. Until it is run, the About page keeps its built-in text and the admin About editor shows a warning.
+
+What Admins can do after it runs:
+- Edit and delete any project; edit and delete any community post.
+- Edit site settings and the About page (**Admin Panel → Settings**).
+- Promote a regular user to Admin, and ban or unban regular users.
+- Read and delete contact messages (already allowed by `05_contact_messages.sql`).
+
+Still Owner-only: removing an Admin, banning an Admin, and anything involving the Owner account.

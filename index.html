@@ -452,6 +452,20 @@
                 </div>
                 <button id="save-site-settings-btn" type="submit" class="btn btn-primary">Save Settings</button>
               </form>
+
+              <h2 class="admin-subheading">About page</h2>
+              <p class="section-desc">Shown on the About page. Leave a blank line between paragraphs. Plain text only.</p>
+              <form id="about-settings-form" class="form-stack">
+                <div class="form-group">
+                  <label for="about-title-input" class="form-label">Heading</label>
+                  <input id="about-title-input" class="form-input" type="text" maxlength="120" dir="auto">
+                </div>
+                <div class="form-group">
+                  <label for="about-body-input" class="form-label">Text</label>
+                  <textarea id="about-body-input" class="form-textarea" rows="8" maxlength="6000" dir="auto"></textarea>
+                </div>
+                <button id="save-about-btn" type="submit" class="btn btn-primary">Save About page</button>
+              </form>
             </div>
           </div>
         </section>
@@ -514,7 +528,7 @@
             </div>
           </div>
 
-          <div class="glass-panel about-card">
+          <div id="about-content" class="glass-panel about-card">
             <h2>The Platform</h2>
             <p>
               Yohai Is a Dev is a developer platform built with HTML,

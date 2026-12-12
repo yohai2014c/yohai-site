@@ -803,3 +803,13 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
   .deck-bar.deck-compact .deck-search-label { display: none; }
   .deck-bar.deck-tight .brand-name { display: none; }
 }
+
+/* ---------- admin: inline editing and the About editor ---------- */
+.admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-edit-form { display: grid; flex: 1 1 100%; gap: 8px; }
+.admin-edit-form .form-label { margin-top: 4px; }
+.admin-edit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.admin-list-row .admin-edit-form .btn-primary { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+.admin-list-row .admin-edit-form .btn-primary:hover { background: var(--yellow-hi); color: var(--ink); }
+.admin-subheading { margin: 32px 0 6px; padding-top: 24px; border-top: 1px solid var(--line); }
+#about-settings-form { max-width: 720px; }
