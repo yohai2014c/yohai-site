@@ -26,7 +26,7 @@ export function getCachedProjects() {
   return [...projects];
 }
 
-const SHELL_COLORS = ['#ff5a1f', '#ffd400', '#ff4fa3', '#18c08a', '#7cc7ff', '#f4f1ea'];
+const SHELL_COLORS = ['#e9c477', '#c5f36b', '#b1a4d8', '#7fd9b0', '#8ca8c5', '#edf2f7'];
 
 function shellColor(id) {
   let h = 2166136261;

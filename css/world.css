@@ -10,25 +10,25 @@
 :root {
   color-scheme: dark;
 
-  --wall: #1c2fe8;
-  --wall-deep: #1424b8;
-  --wall-light: #3347ff;
-  --lacquer: #0c0d16;
-  --lacquer-2: #171827;
-  --lacquer-3: #232538;
-  --ink: #14141c;
-  --paper: #f4f1ea;
-  --yellow: #ffd400;
-  --yellow-hi: #ffe34d;
-  --orange: #ff5a1f;
-  --pink: #ff4fa3;
-  --green: #18c08a;
-  --sky: #7cc7ff;
+  --wall: #090d13;
+  --wall-deep: #0e141d;
+  --wall-light: #162230;
+  --lacquer: #111a25;
+  --lacquer-2: #162230;
+  --lacquer-3: #1a2938;
+  --ink: #0b1208;
+  --paper: #edf2f7;
+  --yellow: #c5f36b;
+  --yellow-hi: #d6f78f;
+  --orange: #e9c477;
+  --pink: #b1a4d8;
+  --green: #7fd9b0;
+  --sky: #8ca8c5;
   --tape-yellow: var(--yellow);
 
-  --display-font: 'Bricolage Grotesque', 'Heebo', 'Inter', sans-serif;
-  --marker-font: 'Permanent Marker', 'Heebo', cursive;
-  --read-font: 'Atkinson Hyperlegible', 'Heebo', 'Inter', sans-serif;
+  --display-font: 'Space Grotesk', 'Heebo', 'Inter', sans-serif;
+  --marker-font: 'JetBrains Mono', 'Heebo', monospace;
+  --read-font: 'Inter', 'Heebo', system-ui, sans-serif;
 
   /* re-point the old token names */
   --bg: var(--wall);
@@ -39,23 +39,23 @@
   --panel: var(--lacquer);
   --panel-strong: var(--lacquer-2);
   --panel-hover: var(--lacquer-3);
-  --border: rgba(255, 255, 255, 0.16);
-  --border-subtle: rgba(255, 255, 255, 0.16);
-  --line: rgba(255, 255, 255, 0.16);
-  --line-strong: rgba(255, 255, 255, 0.4);
-  --text: #fff;
-  --text-primary: #fff;
-  --text-secondary: #d6d9ff;
-  --muted: #d6d9ff;
-  --subtle: #b9bdf2;
+  --border: rgba(190, 207, 226, 0.16);
+  --border-subtle: rgba(190, 207, 226, 0.16);
+  --line: rgba(190, 207, 226, 0.16);
+  --line-strong: rgba(197, 243, 107, 0.42);
+  --text: #edf2f7;
+  --text-primary: #edf2f7;
+  --text-secondary: #b6c3d1;
+  --muted: #b6c3d1;
+  --subtle: #93a2b4;
   --neon-cyan: var(--yellow);
   --neon-purple: var(--pink);
   --neon-blue: var(--sky);
   --cyan: var(--yellow);
   --blue: var(--sky);
   --purple: var(--pink);
-  --red: #ff6b6b;
-  --danger: #ff6b6b;
+  --red: #f18b91;
+  --danger: #f18b91;
   --success: var(--green);
   --warning: var(--yellow);
   --radius: 20px;
@@ -65,7 +65,7 @@
   --shadow: none;
   --font-sans: var(--read-font);
   --font-display: var(--display-font);
-  --font-mono: var(--read-font);
+  --font-mono: 'JetBrains Mono', 'Heebo', monospace;
   --transition: 0.2s ease;
   --sidebar-width: 0px;
 }
@@ -74,11 +74,11 @@ html { scroll-behavior: auto; }
 
 body {
   background: var(--wall);
-  color: #fff;
+  color: var(--text);
   font-family: var(--read-font);
   font-size: 16px;
   line-height: 1.55;
-  scrollbar-color: var(--lacquer) var(--wall);
+  scrollbar-color: var(--lacquer-3) var(--wall);
 }
 
 ::selection { background: var(--yellow); color: var(--ink); }
@@ -174,7 +174,7 @@ a:hover { color: var(--yellow-hi); }
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #e4e6ff;
+  color: #dbe4ee;
   font-family: var(--read-font);
   font-size: 15px;
   font-weight: 700;
@@ -282,7 +282,7 @@ a:hover { color: var(--yellow-hi); }
   color: var(--ink);
 }
 
-.btn-secondary:hover { background: #ff7fbb; border-color: #ff7fbb; color: var(--ink); }
+.btn-secondary:hover { background: #d6f78f; border-color: #d6f78f; color: var(--ink); }
 
 .btn-ghost {
   border-color: transparent;
@@ -293,12 +293,12 @@ a:hover { color: var(--yellow-hi); }
 .btn-ghost:hover { background: #fff; color: var(--wall-deep); }
 
 .btn-danger {
-  border-color: #ff6b6b;
-  background: #ff6b6b;
+  border-color: #f18b91;
+  background: #f18b91;
   color: var(--ink);
 }
 
-.btn-danger:hover { background: #ff8e8e; border-color: #ff8e8e; color: var(--ink); }
+.btn-danger:hover { background: #f6a9ae; border-color: #f6a9ae; color: var(--ink); }
 
 .btn-sm { min-height: 38px; padding: 7px 16px; font-size: 14px; }
 .btn-lg { min-height: 52px; padding: 12px 28px; font-size: 17px; }
@@ -359,7 +359,7 @@ a:hover { color: var(--yellow-hi); }
 h2, h3 { font-family: var(--display-font); }
 
 .mono-xs {
-  color: #d6d9ff;
+  color: #b6c3d1;
   font-family: var(--read-font);
   font-size: 13px;
   letter-spacing: 0;
@@ -417,7 +417,7 @@ input:focus, textarea:focus, select:focus {
   outline: none;
 }
 
-::placeholder { color: #9fa4e8; opacity: 1; }
+::placeholder { color: #8798ab; opacity: 1; }
 
 .search-box { position: relative; }
 
@@ -465,7 +465,7 @@ input:focus, textarea:focus, select:focus {
   overflow-wrap: anywhere;
 }
 
-.project-card p { margin: 0; color: #e4e6ff; overflow-wrap: anywhere; }
+.project-card p { margin: 0; color: #dbe4ee; overflow-wrap: anywhere; }
 
 .project-card a {
   align-self: flex-start;
@@ -526,18 +526,18 @@ input:focus, textarea:focus, select:focus {
   border: 0;
   border-radius: 16px;
   background: var(--lacquer);
-  box-shadow: 0 10px 30px rgba(5, 8, 70, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   color: #fff;
   font-weight: 700;
 }
 
-.modal-backdrop { background: rgba(5, 8, 70, 0.7); backdrop-filter: none; }
+.modal-backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: none; }
 
 .modal-card {
   border: 0;
   border-radius: 26px;
   background: var(--lacquer);
-  box-shadow: 0 30px 70px rgba(5, 8, 70, 0.6);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
 }
 
 .maintenance-bar {
@@ -581,7 +581,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
 }
 
 .stat-label, .mini-stat-lbl {
-  color: #d6d9ff;
+  color: #b6c3d1;
   font-family: var(--read-font);
   letter-spacing: 0;
   text-transform: none;
@@ -621,7 +621,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
     padding: 6px;
     border-radius: 999px;
     background: var(--lacquer);
-    box-shadow: 0 10px 30px rgba(5, 8, 70, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -696,7 +696,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
 }
 
 .stat-card span, .stat-card small, .stat-label, .mini-stat-lbl {
-  color: #d6d9ff;
+  color: #b6c3d1;
   font-size: 14px;
   letter-spacing: 0;
   text-transform: none;
@@ -744,7 +744,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
 .profile-card { padding: 0 0 24px; overflow: hidden; }
 .profile-info { padding: 0 24px; }
 .profile-info h2 { font-family: var(--display-font); font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
-.profile-info p, .profile-stat span { color: #d6d9ff; }
+.profile-info p, .profile-stat span { color: #b6c3d1; }
 
 .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .modal-header h2, .modal-header h3 { margin: 0; font-family: var(--display-font); font-size: 28px; font-weight: 800; }
@@ -752,7 +752,7 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
 
 .toast-icon, .toast-close { display: inline-grid; place-items: center; }
 .toast-icon svg, .toast-close svg { width: 18px; height: 18px; }
-.banned-icon svg { width: 56px; height: 56px; color: #ff6b6b; }
+.banned-icon svg { width: 56px; height: 56px; color: #f18b91; }
 
 /* ---------- motion ---------- */
 
@@ -790,7 +790,26 @@ input[type='checkbox'], input[type='radio'] { accent-color: var(--yellow); width
   .gm-score.is-pop { animation: none; }
 }
 
-/* signed-in members have two more nav items; drop the wordmark before anything overlaps */
-@media (max-width: 1100px) {
-  .deck-bar:has(#sidebar-profile-btn:not([hidden])) .brand-name { display: none; }
+/* The bar never lets items squeeze into each other: items keep their size,
+   and navigation.js adds deck-compact (labels only on the active tab) and then
+   deck-tight (no wordmark) when the items do not fit. */
+.brand-link, .nav-item { flex: none; }
+.nav-item { white-space: nowrap; }
+
+@media (min-width: 761px) {
+  .deck-bar.deck-compact .nav-label { display: none; }
+  .deck-bar.deck-compact .nav-item { padding: 8px 12px; }
+  .deck-bar.deck-compact .nav-item.active .nav-label { display: inline; }
+  .deck-bar.deck-compact .deck-search-label { display: none; }
+  .deck-bar.deck-tight .brand-name { display: none; }
 }
+
+/* ---------- admin: inline editing and the About editor ---------- */
+.admin-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-edit-form { display: grid; flex: 1 1 100%; gap: 8px; }
+.admin-edit-form .form-label { margin-top: 4px; }
+.admin-edit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.admin-list-row .admin-edit-form .btn-primary { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
+.admin-list-row .admin-edit-form .btn-primary:hover { background: var(--yellow-hi); color: var(--ink); }
+.admin-subheading { margin: 32px 0 6px; padding-top: 24px; border-top: 1px solid var(--line); }
+#about-settings-form { max-width: 720px; }

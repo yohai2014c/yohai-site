@@ -11,6 +11,7 @@ import { initializeProjects, loadProjects } from './projects.js';
 import { initializeCommunity, loadCommunityPosts } from './community.js';
 import { initializeGames } from './games.js';
 import { initializeNFC } from './nfc.js';
+import { initializeAbout } from './about.js';
 import { initializeAdmin } from './admin.js';
 import { initializeContactForm } from './contact.js';
 import { showToast } from './notifications.js';
@@ -112,6 +113,7 @@ async function initializeApp() {
     initializeCommunity();
     initializeGames();
     initializeNFC();
+    initializeAbout();
     initializeAdmin();
     initializeContactForm();
     initializeAuthInterface();
