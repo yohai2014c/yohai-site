@@ -1,6 +1,6 @@
 /**
  * Yohai Is a Dev
- * Settings: 21 preferences, saved in this browser only.
+ * Settings: 20 preferences, saved in this browser only.
  *
  * Every setting is described once in SCHEMA. The Settings page is drawn from
  * it, and applyPreferences() turns the saved values into classes and CSS
@@ -64,7 +64,6 @@ export const SCHEMA = [
     group: 'Home and links',
     note: 'How the home page and links behave.',
     items: [
-      { key: 'livePreview', label: 'Live project previews', hint: 'Show the project site inside the home window. Turn off to save data.', type: 'toggle', def: true },
       { key: 'rememberPage', label: 'Remember my page', hint: 'Open the page you were on last time.', type: 'toggle', def: false },
       { key: 'shortcuts', label: 'Keyboard shortcuts', hint: 'H home, P projects, G games, N NFC, C community, A about, M contact, S settings, / search.', type: 'toggle', def: false },
       { key: 'sameTab', label: 'Open links in this tab', hint: 'Project links replace this page instead of opening a new tab.', type: 'toggle', def: false }
@@ -168,7 +167,6 @@ export function applyPreferences(s = current) {
   body.classList.toggle('strong-focus', s.focusRings);
   body.classList.toggle('smooth-scroll', s.smoothScroll);
   body.classList.toggle('bar-scrolls', !s.stickyBar);
-  body.classList.toggle('no-live-preview', !s.livePreview);
   body.classList.toggle('no-game-effects', !s.gameEffects);
   body.classList.toggle('show-pad', s.touchPad === 'always');
   body.classList.toggle('hide-pad', s.touchPad === 'never');

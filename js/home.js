@@ -9,7 +9,6 @@
 
 import { getCachedProjects, loadProjects } from './projects.js';
 import { navigateTo } from './navigation.js';
-import { getSettings } from './settings.js';
 
 const SHELL_COLORS = ['#e9c477', '#c5f36b', '#b1a4d8', '#7fd9b0', '#8ca8c5', '#edf2f7'];
 
@@ -84,70 +83,25 @@ function hostOf(url) {
   }
 }
 
-// Sites that refuse to be shown inside another page. Showing them would only
-// give a grey error box, so they keep the plain title card instead.
-const NO_FRAME = /(^|\.)(google\.com|youtube\.com|youtu\.be|facebook\.com|instagram\.com|x\.com|twitter\.com|linkedin\.com|discord\.com|reddit\.com|github\.com|gitlab\.com|notion\.so|figma\.com|canva\.com|wix\.com|wixsite\.com)$/i;
-
-function canFrame(url) {
-  const host = hostOf(url);
-  return Boolean(host) && !NO_FRAME.test(host);
-}
-
-const FRAME_W = 1280;
-const FRAME_H = 800;
-
-function previewHTML(card) {
-  if (card.image) {
-    return `<img class="deck-window-shot" src="${escapeXML(card.image)}" alt="Screenshot of ${escapeXML(card.title)}" loading="lazy" decoding="async">`;
-  }
-
-  if (card.url && getSettings().livePreview !== false && canFrame(card.url)) {
-    // A small live view of the site. It cannot be clicked or typed into, runs
-    // sandboxed (the site keeps its own origin, so it still works), and does not tell the site where the visitor came from.
-    return `<div class="deck-window-live" aria-hidden="true"><iframe class="deck-window-frame" src="${escapeXML(card.url)}" title="" tabindex="-1" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" width="${FRAME_W}" height="${FRAME_H}"></iframe></div>`;
-  }
-
-  return '';
-}
-
 function windowHTML(card, side) {
   const color = colorFor(card);
   const title = String(card.title || '').trim();
   const letter = escapeXML(Array.from(title)[0] || '·');
   const kind = card.id === 'loading' ? 'Loading' : card.id === 'problem' ? 'Problem' : side === 'B' ? 'Game' : 'Project';
   const address = card.url ? hostOf(card.url) : side === 'B' ? 'yohai.is-a.dev/games' : 'yohai.is-a.dev';
-  const preview = previewHTML(card);
 
   return `
-  <div class="deck-window${preview ? ' has-preview' : ''}" style="--card-color:${color}" role="presentation">
+  <div class="deck-window" style="--card-color:${color}" role="presentation">
     <div class="deck-window-bar">
       <span class="deck-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="deck-window-url" dir="ltr">${escapeXML(address || 'yohai.is-a.dev')}</span>
     </div>
     <div class="deck-window-body">
-      ${preview}
       <span class="deck-window-kind">${kind}</span>
       <span class="deck-window-letter" aria-hidden="true">${letter}</span>
       <strong class="deck-window-title" dir="auto">${escapeXML(clip(title, 60))}</strong>
     </div>
   </div>`;
-}
-
-// The live view is drawn at desktop size and scaled down to fit the window.
-let frameWatcher = null;
-
-function fitPreview() {
-  const live = document.querySelector('#tape .deck-window-live');
-  const frame = live?.querySelector('iframe');
-  if (!live || !frame) return;
-
-  const scale = live.clientWidth / FRAME_W;
-  if (scale > 0) frame.style.transform = `scale(${scale})`;
-
-  if (!frameWatcher && 'ResizeObserver' in window) {
-    frameWatcher = new ResizeObserver(() => fitPreview());
-    frameWatcher.observe($('tape'));
-  }
 }
 
 /* ---------- cards ---------- */
@@ -188,7 +142,6 @@ function renderCard() {
   if (!card) return;
 
   $('tape').innerHTML = windowHTML(card, state.side);
-  fitPreview();
   $('card-name').textContent = card.title;
   $('card-desc').textContent = card.text;
 
@@ -507,12 +460,6 @@ export function initializeHome() {
   });
 
   window.addEventListener('popstate', onPopState);
-  let previewWas = getSettings().livePreview;
-  window.addEventListener('settings:changed', (event) => {
-    if (event.detail.livePreview === previewWas) return;
-    previewWas = event.detail.livePreview;
-    renderCard();
-  });
   window.addEventListener('projects:loaded', buildDeck);
   window.addEventListener('projects:failed', () => {
     if (!state.loaded) showStatusCard('failed');
